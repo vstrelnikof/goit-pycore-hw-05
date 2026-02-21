@@ -80,7 +80,10 @@ def main() -> None:
 
         match command:
             case command if command in command_keys:
-                print(commands[command](args))
+                result = commands[command](args)
+                print(result)
+                if command in ("exit", "close"):
+                    break
             case _:
                 print("Invalid command.")
 
