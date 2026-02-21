@@ -21,7 +21,7 @@ def parse_input(user_input: str) -> tuple[str, list[str]]:
     return cmd.lower(), args
 
 @input_error
-def add_contact(args, contacts) -> str:
+def add_contact(args, contacts: dict) -> str:
     """Додає новий контакт"""
     if len(args) != 2:
         raise ValueError("You must provide exactly 2 arguments: name and phone.")
@@ -30,7 +30,7 @@ def add_contact(args, contacts) -> str:
     return f"Contact '{name}' added."
 
 @input_error
-def change_contact(args, contacts) -> str:
+def change_contact(args, contacts: dict) -> str:
     """Змінює номер телефону існуючого контакту"""
     if len(args) != 2:
         raise ValueError("You must provide exactly 2 arguments: name and new phone.")
@@ -42,7 +42,7 @@ def change_contact(args, contacts) -> str:
         raise KeyError(name)
 
 @input_error
-def show_phone(args, contacts) -> str:
+def show_phone(args, contacts: dict) -> str:
     """Показує номер телефону за ім'ям."""
     if len(args) != 1:
         raise IndexError("You must provide exactly 1 argument: name.")
@@ -53,7 +53,7 @@ def show_phone(args, contacts) -> str:
         raise KeyError(name)
 
 @input_error
-def show_all(contacts) -> str:
+def show_all(contacts: dict) -> str:
     """Виводить усі контакти"""
     if not contacts:
         return "No contacts saved."
